@@ -48,6 +48,7 @@
   };
 
   const openTrack = async (id, card) => {
+    if (id !== 'code' && id !== 'gov-exam') return goTo(`./coming-soon.html?box=${id}`, card);
     const list = id === 'code' ? CODE_CANDIDATES : GOV_CANDIDATES;
     if (location.protocol === 'file:') return goTo(list[0], card);
     for (const p of list) {
@@ -83,7 +84,7 @@
 
     document.querySelectorAll('.track-card').forEach((card) => {
       const id = card.getAttribute('data-id');
-      const active = id === 'code' || id === 'gov-exam';
+      const active = true;
       if (!active || card.classList.contains('is-locked')) {
         card.classList.remove('is-clickable');
         card.classList.add('is-locked', 'is-coming-soon');
@@ -92,6 +93,8 @@
       }
       if (card.dataset.bound) return;
       card.dataset.bound = '1';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
       card.addEventListener('click', (e) => { e.preventDefault(); openTrack(id, card); });
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTrack(id, card); }
