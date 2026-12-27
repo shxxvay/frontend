@@ -1,7 +1,7 @@
 (() => {
   const VALID_THEMES = ['berry', 'matcha', 'peach', 'cobalt', 'bubblegum', 'volt', 'neon'];
   const THEME_KEY = 'shiv_hq_theme';
-  const AI_URL = 'https://shiv-hq-api.onrender.com/ai-track.html';
+  const AI_URL = './ai-track.html';
 
   const CODE_CANDIDATES = ['./code.html', './code-track.html', './tracks/code.html'];
   const GOV_CANDIDATES = ['./gov-exam.html', './gov_exam.html', './tracks/gov-exam.html'];
