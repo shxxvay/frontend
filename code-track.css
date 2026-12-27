@@ -1,8 +1,6 @@
+Code track
+ · CSS
 .sub-card {
-  width: 100%;
-  min-height: 134px;
-  padding: 20px;
-  border-radius: 22px;.sub-card {
   width: 100%;
   min-height: 134px;
   padding: 20px;
@@ -18,73 +16,23 @@
   gap: 0.65rem;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
 }
-
-.sub-card:not(.is-locked):hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-
-.sub-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sub-tag {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-  color: var(--accent);
-}
-
-.sub-tag.is-muted {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: var(--muted);
-}
-
-.sub-card.is-locked {
-  opacity: 0.66;
-  border-style: dashed;
-  cursor: not-allowed;
-
-  .sub-card.is-clickable {
-  cursor: pointer;
-}
-
-}
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.65rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
-}
-
+ 
 .sub-card.is-clickable {
   cursor: pointer;
 }
-
+ 
 .sub-card:not(.is-locked):hover {
   transform: translateY(-3px);
   border-color: var(--accent);
 }
-
+ 
 .sub-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-
+ 
 .sub-tag {
   font-size: 0.74rem;
   font-weight: 700;
@@ -94,16 +42,17 @@
   border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
   color: var(--accent);
 }
-
+ 
 .sub-tag.is-muted {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.18);
   color: var(--muted);
 }
-
+ 
 .sub-card.is-locked {
   opacity: 0.66;
   border-style: dashed;
   cursor: not-allowed;
   pointer-events: none;
 }
+ 
