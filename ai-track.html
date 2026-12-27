@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="themeMeta" name="theme-color" content="#05070a" />
+  <title>Shiv HQ • hTr AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      const VALID = ['berry', 'matcha', 'peach', 'cobalt', 'bubblegum', 'volt', 'neon'];
+      const META = {
+        berry: '#3b0764', matcha: '#0f2922', peach: '#4a1d1f',
+        cobalt: '#0c1e4a', bubblegum: '#4a154b', volt: '#111317', neon: '#05070a',
+      };
+      const params = new URLSearchParams(window.location.search);
+      let theme = params.get('theme');
+      if (!VALID.includes(theme)) {
+        try { theme = localStorage.getItem('shiv_hq_theme'); } catch (_) {}
+      }
+      if (!VALID.includes(theme)) theme = 'berry';
+      document.documentElement.setAttribute('data-theme', theme);
+      window.__SHIV_ACTIVE_THEME__ = theme;
+      const meta = document.getElementById('themeMeta');
+      if (meta) meta.setAttribute('content', META[theme]);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-strong: rgba(255, 255, 255, 0.085);
+      --surface-2: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fc;
+      --muted: #9aa4ba;
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --glow-a: rgba(168, 85, 247, 0.28);
+      --glow-b: rgba(236, 72, 153, 0.2);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+    html[data-theme="berry"] { --bg:#130622; --accent:#c084fc; --accent-2:#f472b6; --glow-a:rgba(168,85,247,.36); --glow-b:rgba(219,39,119,.24); }
+    html[data-theme="matcha"] { --bg:#061611; --accent:#34d399; --accent-2:#a3e635; --glow-a:rgba(16,185,129,.3); --glow-b:rgba(132,204,22,.22); }
+    html[data-theme="peach"] { --bg:#1b0b0c; --accent:#fb923c; --accent-2:#fda4af; --glow-a:rgba(251,146,60,.3); --glow-b:rgba(244,63,94,.22); }
+    html[data-theme="cobalt"] { --bg:#060f24; --accent:#60a5fa; --accent-2:#38bdf8; --glow-a:rgba(59,130,246,.34); --glow-b:rgba(14,165,233,.22); }
+    html[data-theme="bubblegum"] { --bg:#1a061c; --accent:#f472b6; --accent-2:#c084fc; --glow-a:rgba(244,114,182,.34); --glow-b:rgba(192,132,252,.22); }
+    html[data-theme="volt"] { --bg:#0b0d11; --accent:#facc15; --accent-2:#4ade80; --glow-a:rgba(250,204,21,.24); --glow-b:rgba(74,222,128,.2); }
+    html[data-theme="neon"] { --bg:#04060a; --accent:#22d3ee; --accent-2:#a855f7; --glow-a:rgba(34,211,238,.32); --glow-b:rgba(168,85,247,.28); }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.03), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* Ambient Glows */
+    .ambient-wash { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .glow { position: absolute; width: 460px; height: 460px; border-radius: 999px; filter: blur(110px); opacity: 0.9; }
+    .glow-a { top: -150px; left: -140px; background: var(--glow-a); animation: floatA 12s ease-in-out infinite alternate; }
+    .glow-b { bottom: -160px; right: -130px; background: var(--glow-b); animation: floatB 14s ease-in-out infinite alternate; }
+    @keyframes floatA { to { transform: translate(40px, 30px) scale(1.08); } }
+    @keyframes floatB { to { transform: translate(-35px, -25px) scale(1.06); } }
+
+    /* Main Shell */
+    .ai-shell {
+      position: relative; z-index: 1;
+      max-width: 960px; height: 100dvh; margin: 0 auto;
+      padding: 16px 16px 18px;
+      display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 12px;
+    }
+
+    /* Header */
+    .dash-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .back-btn {
+      color: var(--text); text-decoration: none; font-weight: 600; font-size: 13.5px;
+      padding: 8px 13px; border-radius: 12px;
+      background: var(--surface-strong); border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .clear-btn {
+      background: var(--surface-strong); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px;
+      padding: 7px 11px; font: inherit; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .clear-btn:hover, .back-btn:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.13);
+      transform: translateY(-1px);
+    }
+    .clear-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070a; font-weight: 700; border-color: transparent;
+      box-shadow: 0 0 18px var(--glow-a);
+    }
+
+    /* Signature Cursive hTr Brand */
+    .dash-intro {
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 4px 6px 0;
+    }
+    .dash-title {
+      margin: 0; display: flex; align-items: center; gap: 12px; line-height: 1;
+    }
+    .htr-signature {
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-style: normal; /* strictly cursive, not italic */
+      font-weight: 400;
+      font-size: clamp(46px, 7.5vw, 66px);
+      letter-spacing: 0.02em;
+      background: linear-gradient(110deg, #ffffff 10%, var(--accent) 55%, var(--accent-2) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 18px var(--glow-a));
+      padding-right: 4px;
+      user-select: none;
+    }
+    .accent-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070a;
+      box-shadow: 0 0 16px var(--glow-a);
+      transform: translateY(-4px);
+    }
+    .dash-sub {
+      margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .dash-sub::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 10px #34d399;
+    }
+
+    /* History Drawer */
+    .history-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px 14px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow); max-height: 180px; overflow-y: auto;
+    }
+    .history-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-weight: 600; font-size: 13px; color: var(--muted);
+    }
+    .history-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .history-list button {
+      background: var(--surface-strong); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+    }
+
+    /* Chat Feed */
+    .chat-feed {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), var(--shadow);
+    }
+    .chat-feed::-webkit-scrollbar { width: 6px; }
+    .chat-feed::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+
+    .msg, .message, [data-role] {
+      max-width: 84%; padding: 12px 16px; border-radius: 18px;
+      line-height: 1.6; font-size: 14.5px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      white-space: pre-wrap; word-break: break-word;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      animation: msgIn 0.22s ease-out;
+    }
+    .msg.user, .message.user, [data-role="user"] {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.07));
+      border-color: var(--accent);
+    }
+    .msg.assistant, .message.assistant, .msg.bot, [data-role="assistant"], [data-role="model"] {
+      align-self: flex-start;
+      border-left: 3px solid var(--accent);
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Composer */
+    .chat-composer {
+      display: flex; gap: 10px; align-items: flex-end;
+      background: var(--surface-strong); border: 1px solid var(--border);
+      border-radius: 22px; padding: 9px 10px 9px 14px;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chat-composer:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--glow-a), var(--shadow);
+    }
+    .chat-input {
+      flex: 1; resize: none; border: 0; outline: 0; background: transparent;
+      color: var(--text); font: inherit; font-size: 15px; line-height: 1.45;
+      max-height: 150px; padding: 7px 4px;
+    }
+    .chat-input::placeholder { color: rgba(255, 255, 255, 0.42); }
+    .send-btn {
+      border: 0; border-radius: 15px; padding: 11px 20px;
+      font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070a;
+      box-shadow: 0 0 20px var(--glow-a);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .send-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .send-btn:active { transform: translateY(0) scale(0.98); }
+    .send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Mobile tweak */
+    @media (max-width: 600px) {
+      .ai-shell { padding: 10px 10px 14px; gap: 10px; }
+      .msg, .message, [data-role] { max-width: 92%; font-size: 14px; }
+      .dash-sub { font-size: 12px; }
+      .send-btn { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body class="is-entering">
+  <div class="route-curtain" aria-hidden="true"></div>
+
+  <div class="ambient-wash" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <main class="dash ai-shell">
+    <header class="dash-header fade-up delay-1">
+      <a href="./dashboard.html" id="backDashBtn" class="back-btn">← Tracks</a>
+      <div class="header-actions">
+        <button id="tempChatBtn" class="clear-btn" type="button" aria-pressed="false">Temp: Off</button>
+        <button id="newChatBtn" class="clear-btn" type="button">+ New</button>
+        <button id="historyBtn" class="clear-btn" type="button">History</button>
+        <button id="apiConfigBtn" class="clear-btn" type="button">API URL</button>
+        <button id="clearChatBtn" class="clear-btn" type="button">Clear</button>
+      </div>
+    </header>
+
+    <section class="dash-intro fade-up delay-2">
+      <h1 class="dash-title">
+        <span class="htr-signature">hTr</span>
+        <span class="accent-text">AI</span>
+      </h1>
+      <p class="dash-sub" id="aiStatus">Ready • Saved chat history active</p>
+    </section>
+
+    <section class="history-panel hidden" id="historyPanel" aria-label="Chat history">
+      <div class="history-head">
+        <span>Saved Chats</span>
+        <button id="drawerNewChatBtn" class="clear-btn" type="button">+ New Chat</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <section class="chat-feed fade-up delay-3" id="chatFeed" aria-live="polite"></section>
+
+    <form class="chat-composer" id="chatForm">
+      <textarea
+        id="chatInput"
+        class="chat-input"
+        rows="1"
+        placeholder="Ask hTr AI anything... (Enter to send, Shift+Enter newline)"
+        required
+      ></textarea>
+      <button id="sendBtn" class="send-btn" type="submit">Send</button>
+    </form>
+  </main>
+
+  <script>
+    window.__HTR_API_BASE__ = window.__HTR_API_BASE__ || 'https://shiv-hq-api.onrender.com';
+  </script>
+  <script src="./ai-track.js"></script>
+</body>
+</html>

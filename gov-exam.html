@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="themeMeta" name="theme-color" content="#3b0764" />
+  <title>Shiv HQ • hTr Gov Exam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+  <link rel="stylesheet" href="./gov-exam.css" />
+  <script>
+    (function () {
+      const VALID = ['berry', 'matcha', 'peach', 'cobalt', 'bubblegum', 'volt', 'neon'];
+      const META = {
+        berry: '#3b0764', matcha: '#0f2922', peach: '#4a1d1f',
+        cobalt: '#0c1e4a', bubblegum: '#4a154b', volt: '#111317', neon: '#05070a',
+      };
+      const params = new URLSearchParams(window.location.search);
+      let theme = params.get('theme');
+      if (!VALID.includes(theme)) {
+        try { theme = localStorage.getItem('shiv_hq_theme'); } catch (_) {}
+      }
+      if (!VALID.includes(theme)) theme = 'berry';
+      document.documentElement.setAttribute('data-theme', theme);
+      window.__SHIV_ACTIVE_THEME__ = theme;
+      const meta = document.getElementById('themeMeta');
+      if (meta) meta.setAttribute('content', META[theme]);
+    })();
+  </script>
+</head>
+<body class="is-entering gov-page">
+  <div class="route-curtain" aria-hidden="true"></div>
+
+  <div class="ambient-wash" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <main class="dash gov-dash">
+    <header class="dash-header fade-up delay-1 gov-head">
+      <a href="./dashboard.html" id="backDashboardBtn" class="back-btn" aria-label="Back to dashboard">← Tracks</a>
+      <div class="gov-head-actions">
+        <button id="themeToggleBtn" class="back-btn gov-theme-btn" type="button">Theme</button>
+        <span class="track-badge">20 Boxes</span>
+      </div>
+    </header>
+
+    <section class="dash-intro fade-up delay-2">
+      <h1 class="dash-title">hTr <span class="accent-text">Gov Exam</span></h1>
+      <p class="dash-sub">Subject logs, remaining tracker &amp; typing monitor.</p>
+    </section>
+
+    <section id="boxesGrid" class="gov-grid fade-up delay-3" aria-label="20 Gov Exam Boxes"></section>
+  </main>
+
+  <!-- Tracker Modal (Boxes 1-9) -->
+  <div id="trackerModal" class="gov-modal hidden" aria-hidden="true">
+    <div class="gov-sheet track-card">
+      <div class="gov-sheet-head">
+        <h2 id="trackerTitle" class="card-title">Subject</h2>
+        <button class="back-btn gov-mini-btn" id="closeTrackerBtn" type="button">✕</button>
+      </div>
+
+      <div class="gov-field">
+        <label for="doneTodayInput">Aaj kya padha (Done Today)</label>
+        <textarea id="doneTodayInput" rows="3" placeholder="e.g., Percentage basics + 25 PYQs..."></textarea>
+      </div>
+
+      <div class="gov-field">
+        <label for="remainingInput">Remaining (Kya bacha hai)</label>
+        <textarea id="remainingInput" rows="3" placeholder="e.g., Ratio revision, 1 mock..."></textarea>
+      </div>
+
+      <div class="gov-sheet-actions">
+        <button id="saveTrackerBtn" class="back-btn gov-save-btn" type="button">Save Progress</button>
+        <span id="saveStatus" class="gov-status"></span>
+      </div>
+
+      <div class="gov-history">
+        <h3>Saved History</h3>
+        <div id="historyList" class="gov-history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typing Test Modal (Box 10) -->
+  <div id="typingModal" class="gov-modal hidden" aria-hidden="true">
+    <div class="gov-sheet gov-typing-sheet track-card">
+      <div class="gov-sheet-head">
+        <h2 class="card-title">Typing Test Monitor</h2>
+        <button class="back-btn gov-mini-btn" id="closeTypingBtn" type="button">✕</button>
+      </div>
+
+      <div class="gov-controls">
+        <label class="gov-ctrl">
+          <span>Time</span>
+          <select id="durationSelect">
+            <option value="60">1 Min</option>
+            <option value="120">2 Min</option>
+            <option value="300">5 Min</option>
+          </select>
+        </label>
+
+        <label class="gov-ctrl">
+          <span>Words</span>
+          <input id="wordCountInput" type="number" min="15" max="250" step="5" value="45" />
+        </label>
+
+        <label class="gov-ctrl">
+          <span>Bank</span>
+          <select id="passageSelect">
+            <option value="random">Auto Rotate</option>
+            <option value="0">01 • Governance</option>
+            <option value="1">02 • Polity</option>
+            <option value="2">03 • Economy</option>
+            <option value="3">04 • History</option>
+            <option value="4">05 • Geography</option>
+            <option value="5">06 • Science</option>
+            <option value="6">07 • Current Affairs</option>
+            <option value="7">08 • Judiciary</option>
+            <option value="8">09 • Ethics</option>
+            <option value="9">10 • Exam Strategy</option>
+          </select>
+        </label>
+
+        <button id="restartTypingBtn" class="back-btn gov-mini-btn" type="button">New Passage</button>
+      </div>
+
+      <div class="gov-stats">
+        <div class="gov-stat"><span>Time</span><strong id="timeLeft">60s</strong></div>
+        <div class="gov-stat"><span>WPM</span><strong id="wpmDisplay">0</strong></div>
+        <div class="gov-stat"><span>Accuracy</span><strong id="accuracyDisplay">100%</strong></div>
+        <div class="gov-stat"><span>Errors</span><strong id="errorsDisplay">0</strong></div>
+      </div>
+
+      <div id="passageMeta" class="gov-meta"></div>
+      <div id="passageDisplay" class="gov-passage"></div>
+
+      <textarea
+        id="typingInput"
+        class="gov-typing-input"
+        rows="4"
+        placeholder="Yahan type karna start karo..."
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+      ></textarea>
+
+      <div id="typingResult" class="gov-result hidden"></div>
+    </div>
+  </div>
+
+  <script src="./gov-exam.js"></script>
+</body>
+</html>

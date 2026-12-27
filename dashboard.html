@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="themeMeta" name="theme-color" content="#05070a" />
+  <title>Shiv HQ • Tracks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./dashboard.css" />
+  <script>
+    (function () {
+      const VALID = ['berry', 'matcha', 'peach', 'cobalt', 'bubblegum', 'volt', 'neon'];
+      const META = {
+        berry: '#3b0764', matcha: '#0f2922', peach: '#4a1d1f',
+        cobalt: '#0c1e4a', bubblegum: '#4a154b', volt: '#111317', neon: '#05070a',
+      };
+      const params = new URLSearchParams(window.location.search);
+      let theme = params.get('theme');
+      if (!VALID.includes(theme)) {
+        try { theme = localStorage.getItem('shiv_hq_theme'); } catch (_) {}
+      }
+      if (!VALID.includes(theme)) theme = 'berry';
+      document.documentElement.setAttribute('data-theme', theme);
+      window.__SHIV_ACTIVE_THEME__ = theme;
+      const meta = document.getElementById('themeMeta');
+      if (meta) meta.setAttribute('content', META[theme]);
+    })();
+  </script>
+</head>
+<body class="is-entering">
+  <div class="route-curtain" aria-hidden="true"></div>
+
+  <div class="ambient-wash" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <main class="dash">
+    <header class="dash-header fade-up delay-1">
+      <a href="./index.html" id="backHomeBtn" class="back-btn" aria-label="Back to home">← Home</a>
+      <span class="track-badge">5 Tracks</span>
+    </header>
+
+    <section class="dash-intro fade-up delay-2">
+      <h1 class="dash-title">Your <span class="accent-text">Tracks</span></h1>
+      <p class="dash-sub">Scroll down to explore each syllabus box.</p>
+    </section>
+
+    <section class="boxes-stack fade-up delay-3" aria-label="Syllabus tracker boxes">
+      <article class="track-card is-clickable" data-id="code">
+        <span class="card-index">01</span>
+        <h2 class="card-title">hTr Code</h2>
+        <p class="card-hint">Tap to open code tracks</p>
+      </article>
+      <article class="track-card is-clickable" data-id="gov-exam">
+        <span class="card-index">02</span>
+        <h2 class="card-title">hTr Gov Exam</h2>
+        <p class="card-hint">20-Box Tracker &amp; Typing Test</p>
+      </article>
+      <article class="track-card" data-id="business">
+        <span class="card-index">03</span>
+        <h2 class="card-title">hTr Bussiness</h2>
+        <p class="card-hint">Tap to open inside later</p>
+      </article>
+      <article class="track-card" data-id="lyf">
+        <span class="card-index">04</span>
+        <h2 class="card-title">hTr lyf</h2>
+        <p class="card-hint">Tap to open inside later</p>
+      </article>
+      <article class="track-card" data-id="come-visit">
+        <span class="card-index">05</span>
+        <h2 class="card-title">hTr Come Visit</h2>
+        <p class="card-hint">Tap to open inside later</p>
+      </article>
+    </section>
+  </main>
+
+  <button
+    id="aiFabBtn"
+    class="ai-fab"
+    type="button"
+    aria-label="Open hTr AI (drag to move)"
+    title="hTr • Drag or tap"
+  >
+    <span class="ai-fab-ring" aria-hidden="true"></span>
+    <span class="htr-logo" aria-hidden="true">h<span class="htr-t">T</span>r</span>
+  </button>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="themeMeta" name="theme-color" content="#05070a" />
+  <title>Shiv HQ</title>
+
+  <!-- PWA Setup -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shiv HQ" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-theme="berry">
+  <div class="route-curtain" aria-hidden="true"></div>
+
+  <div class="ambient-wash" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <div class="theme-menu" id="themeMenu">
+    <button
+      id="themeToggleBtn"
+      class="glass-tree-btn"
+      type="button"
+      aria-label="Choose theme"
+      aria-expanded="false"
+      aria-controls="themeDropdown"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l-5 7h3l-4 6h5v5h2v-5h5l-4-6h3l-5-7z"></path>
+      </svg>
+    </button>
+
+    <div class="theme-dropdown" id="themeDropdown" role="menu" aria-label="Color themes">
+      <button class="theme-chip is-active" data-theme="berry" data-meta="#3b0764" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #ec4899, #22d3ee);"></span>
+        <span>Berry</span>
+      </button>
+      <button class="theme-chip" data-theme="matcha" data-meta="#0f2922" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #a3e635, #2dd4bf);"></span>
+        <span>Matcha</span>
+      </button>
+      <button class="theme-chip" data-theme="peach" data-meta="#4a1d1f" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #fb7185, #fbbf24);"></span>
+        <span>Peach</span>
+      </button>
+      <button class="theme-chip" data-theme="cobalt" data-meta="#0c1e4a" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #38bdf8, #a78bfa);"></span>
+        <span>Cobalt</span>
+      </button>
+      <button class="theme-chip" data-theme="bubblegum" data-meta="#4a154b" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #f472b6, #c084fc);"></span>
+        <span>Bubblegum</span>
+      </button>
+      <button class="theme-chip" data-theme="volt" data-meta="#111317" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #d9f99d, #38bdf8);"></span>
+        <span>Volt</span>
+      </button>
+      <button class="theme-chip" data-theme="neon" data-meta="#05070a" type="button" role="menuitem">
+        <span class="swatch" style="background: linear-gradient(135deg, #00f5d4, #ff007f, #b8ff2c);"></span>
+        <span>Neon</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="hero">
+    <div class="status-pill fade-up delay-1">
+      <span class="dot"></span> Personal Space • hTr
+    </div>
+
+    <h1 class="hero-title fade-up delay-2">
+      Hello <span class="accent-text">ᦓꫝ꠸ꪜ</span>,<br />
+      Good Enough, As Of Now ?....
+    </h1>
+
+    <button id="diveInBtn" class="dive-btn fade-up delay-3" type="button">
+      <span>DiveIn</span>
+      <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </button>
+  </main>
+
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.log('SW registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
